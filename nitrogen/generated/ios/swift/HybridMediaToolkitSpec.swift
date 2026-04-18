@@ -20,6 +20,7 @@ public protocol HybridMediaToolkitSpec_protocol: HybridObject {
   func trimAndCropVideo(uri: String, options: TrimAndCropOptions) throws -> Promise<MediaResult>
   func getThumbnail(uri: String, options: ThumbnailOptions?) throws -> Promise<ThumbnailResult>
   func compressVideo(uri: String, options: CompressVideoOptions) throws -> Promise<MediaResult>
+  func trimAudio(uri: String, options: TrimOptions) throws -> Promise<MediaResult>
 }
 
 public extension HybridMediaToolkitSpec_protocol {

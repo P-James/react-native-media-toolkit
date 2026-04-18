@@ -146,6 +146,31 @@ class HybridMediaToolkit: HybridMediaToolkitSpec {
     }
   }
 
+  // ─── Audio ──────────────────────────────────────────────────────────────────
+
+  func trimAudio(uri: String, options: TrimOptions) throws -> Promise<MediaResult> {
+    return Promise.async {
+      try await withCheckedThrowingContinuation { continuation in
+        AudioProcessor.trimAudio(
+          uri: uri,
+          startMs: options.startTime,
+          endMs: options.endTime,
+          outputPath: options.outputPath,
+          onProgress: { _ in },
+          completion: { result, error in
+            if let error {
+              continuation.resume(throwing: error)
+            } else if let result {
+              continuation.resume(returning: makeMediaResult(result))
+            } else {
+              continuation.resume(throwing: MediaToolkitError.processingFailed("No result"))
+            }
+          }
+        )
+      }
+    }
+  }
+
   func getThumbnail(uri: String, options: ThumbnailOptions?) throws -> Promise<ThumbnailResult> {
     return Promise.parallel(queue) {
       guard let asset = loadAsset(uri) else {

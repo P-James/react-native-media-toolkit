@@ -67,6 +67,14 @@ export const MediaToolkit = {
    * @param options  timeMs, quality (0–100), maxWidth, outputPath
    */
   getThumbnail: native.getThumbnail.bind(native),
+
+  // ── Audio ─────────────────────────────────────────────────────────────────
+
+  /**
+   * Trim an audio file to [startTime, endTime] in milliseconds. Output is M4A (AAC).
+   * Source can be any format the platform can decode (mp3, m4a, wav, aac, etc.).
+   */
+  trimAudio: native.trimAudio.bind(native),
 };
 
 export default MediaToolkit;
