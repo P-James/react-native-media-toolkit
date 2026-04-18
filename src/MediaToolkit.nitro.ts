@@ -147,4 +147,12 @@ export interface MediaToolkit
     uri: string,
     options: CompressVideoOptions
   ): Promise<MediaResult>;
+
+  // ── Audio ────────────────────────────────────────────────────────────────
+  /**
+   * Trim an audio file to [startTime, endTime] in milliseconds.
+   * Output is an M4A (AAC) file. Source can be any format supported by the
+   * platform (mp3, m4a, wav, aac, etc.). `width`/`height` in the result are 0.
+   */
+  trimAudio(uri: string, options: TrimOptions): Promise<MediaResult>;
 }

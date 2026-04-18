@@ -61,6 +61,7 @@ namespace margelo::nitro::mediatoolkit {
     std::shared_ptr<Promise<MediaResult>> trimAndCropVideo(const std::string& uri, const TrimAndCropOptions& options) override;
     std::shared_ptr<Promise<ThumbnailResult>> getThumbnail(const std::string& uri, const std::optional<ThumbnailOptions>& options) override;
     std::shared_ptr<Promise<MediaResult>> compressVideo(const std::string& uri, const CompressVideoOptions& options) override;
+    std::shared_ptr<Promise<MediaResult>> trimAudio(const std::string& uri, const TrimOptions& options) override;
 
   private:
     jni::global_ref<JHybridMediaToolkitSpec::JavaPart> _javaPart;

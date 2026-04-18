@@ -150,6 +150,14 @@ namespace margelo::nitro::mediatoolkit {
       auto __value = std::move(__result.value());
       return __value;
     }
+    inline std::shared_ptr<Promise<MediaResult>> trimAudio(const std::string& uri, const TrimOptions& options) override {
+      auto __result = _swiftPart.trimAudio(uri, std::forward<decltype(options)>(options));
+      if (__result.hasError()) [[unlikely]] {
+        std::rethrow_exception(__result.error());
+      }
+      auto __value = std::move(__result.value());
+      return __value;
+    }
 
   private:
     MediaToolkit::HybridMediaToolkitSpec_cxx _swiftPart;
