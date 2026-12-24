@@ -125,6 +125,21 @@ class HybridMediaToolkit : HybridMediaToolkitSpec() {
     }
   }
 
+  // ─── Audio ────────────────────────────────────────────────────────────────
+
+  override fun trimAudio(uri: String, options: TrimOptions): Promise<MediaResult> {
+    return Promise.async(scope) {
+      val raw = AudioProcessor.trimAudio(
+        ctx,
+        uri,
+        options.startTime.toLong(),
+        options.endTime.toLong(),
+        options.outputPath
+      ) { /* progress ignored */ }
+      raw.toMediaResult()
+    }
+  }
+
   override fun getThumbnail(uri: String, options: ThumbnailOptions?): Promise<ThumbnailResult> {
     return Promise.async(scope) {
       val timeMs   = options?.timeMs?.toLong() ?: 0L

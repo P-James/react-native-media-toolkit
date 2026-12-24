@@ -56,6 +56,10 @@ abstract class HybridMediaToolkitSpec: HybridObject() {
   @DoNotStrip
   @Keep
   abstract fun compressVideo(uri: String, options: CompressVideoOptions): Promise<MediaResult>
+  
+  @DoNotStrip
+  @Keep
+  abstract fun trimAudio(uri: String, options: TrimOptions): Promise<MediaResult>
 
   // Default implementation of `HybridObject.toString()`
   override fun toString(): String {

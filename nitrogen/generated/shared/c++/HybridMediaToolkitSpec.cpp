@@ -21,6 +21,7 @@ namespace margelo::nitro::mediatoolkit {
       prototype.registerHybridMethod("trimAndCropVideo", &HybridMediaToolkitSpec::trimAndCropVideo);
       prototype.registerHybridMethod("getThumbnail", &HybridMediaToolkitSpec::getThumbnail);
       prototype.registerHybridMethod("compressVideo", &HybridMediaToolkitSpec::compressVideo);
+      prototype.registerHybridMethod("trimAudio", &HybridMediaToolkitSpec::trimAudio);
     });
   }
 

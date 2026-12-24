@@ -83,6 +83,7 @@ namespace margelo::nitro::mediatoolkit {
       virtual std::shared_ptr<Promise<MediaResult>> trimAndCropVideo(const std::string& uri, const TrimAndCropOptions& options) = 0;
       virtual std::shared_ptr<Promise<ThumbnailResult>> getThumbnail(const std::string& uri, const std::optional<ThumbnailOptions>& options) = 0;
       virtual std::shared_ptr<Promise<MediaResult>> compressVideo(const std::string& uri, const CompressVideoOptions& options) = 0;
+      virtual std::shared_ptr<Promise<MediaResult>> trimAudio(const std::string& uri, const TrimOptions& options) = 0;
 
     protected:
       // Hybrid Setup
