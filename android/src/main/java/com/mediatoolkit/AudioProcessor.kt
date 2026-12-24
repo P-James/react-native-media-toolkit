@@ -4,8 +4,14 @@ import android.content.Context
 import android.net.Uri
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MimeTypes
+import androidx.media3.common.util.Clock
 import androidx.media3.common.util.UnstableApi
+import androidx.media3.datasource.DataSourceBitmapLoader
+import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
+import androidx.media3.extractor.DefaultExtractorsFactory
 import androidx.media3.transformer.Composition
+import androidx.media3.transformer.DefaultAssetLoaderFactory
+import androidx.media3.transformer.DefaultDecoderFactory
 import androidx.media3.transformer.EditedMediaItem
 import androidx.media3.transformer.Effects
 import androidx.media3.transformer.ExportException
@@ -56,7 +62,18 @@ internal object AudioProcessor {
     val latch = CountDownLatch(1)
     var exportError: Exception? = null
 
+    // The default asset loader, but seeking local VBR MP3s exactly: by their
+    // Xing table of contents a cut would start seconds from startMs
+    val assetLoaderFactory = DefaultAssetLoaderFactory(
+      context,
+      DefaultDecoderFactory.Builder(context).build(),
+      Clock.DEFAULT,
+      DefaultMediaSourceFactory(context, ExactMp3Seeking.wrap(DefaultExtractorsFactory())),
+      DataSourceBitmapLoader(context)
+    )
+
     val transformer = Transformer.Builder(context)
+      .setAssetLoaderFactory(assetLoaderFactory)
       .setAudioMimeType(MimeTypes.AUDIO_AAC)
       .addListener(object : Transformer.Listener {
         override fun onCompleted(composition: Composition, result: ExportResult) {

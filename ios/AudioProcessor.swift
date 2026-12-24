@@ -75,7 +75,9 @@ class AudioProcessor: NSObject {
     } else {
       return nil
     }
-    return AVAsset(url: url)
+    // Precise timing for files on the device: without it a VBR MP3 is cut
+    // by its Xing table of contents, seconds from the times asked for
+    return AVURLAsset(url: url, options: url.isFileURL ? [AVURLAssetPreferPreciseDurationAndTimingKey: true] : nil)
   }
 
   private static func tempPath(ext: String) -> String {
